@@ -1,15 +1,15 @@
+
 import { motion } from "framer-motion";
+import srkHero from "../assets/hero/srk-hero.png";
 import "./Hero.css";
 
 function Hero() {
   return (
     <section className="hero" id="overview">
-      {/* Background Atmosphere */}
       <div className="hero-bg-glow" />
       <div className="hero-grid" />
 
       <div className="hero-container">
-
         {/* LEFT CONTENT */}
         <motion.div
           className="hero-content"
@@ -32,7 +32,6 @@ function Hero() {
             and legacy of the King of Bollywood.
           </p>
 
-          {/* BUTTONS */}
           <div className="hero-actions">
             <a href="#filmography" className="hero-btn-primary">
               Explore Filmography
@@ -44,9 +43,7 @@ function Hero() {
             </a>
           </div>
 
-          {/* QUICK STATS */}
           <div className="hero-stats">
-
             <div className="hero-stat">
               <span className="hero-stat-number">30+</span>
               <span className="hero-stat-label">YEARS OF CINEMA</span>
@@ -65,7 +62,6 @@ function Hero() {
               <span className="hero-stat-number">GLOBAL</span>
               <span className="hero-stat-label">SUPERSTAR</span>
             </div>
-
           </div>
         </motion.div>
 
@@ -80,13 +76,12 @@ function Hero() {
 
           <div className="hero-image-wrapper">
             <img
-              src="/src/assets/hero/srk-hero.png"
+              src={srkHero}
               alt="Shah Rukh Khan cinematic portrait"
               className="hero-image"
             />
           </div>
 
-          {/* FLOATING CARD */}
           <motion.div
             className="hero-floating-card"
             animate={{ y: [0, -8, 0] }}
@@ -107,15 +102,12 @@ function Hero() {
             <span className="floating-card-line" />
           </motion.div>
         </motion.div>
-
       </div>
 
-      {/* BOTTOM SCROLL INDICATOR */}
       <div className="hero-scroll-indicator">
         <span>SCROLL TO EXPLORE</span>
         <div className="scroll-line" />
       </div>
-
     </section>
   );
 }

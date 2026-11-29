@@ -1,0 +1,154 @@
+
+.stats-section {
+  position: relative;
+  padding: 110px 7%;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(105, 39, 27, 0.16),
+      transparent 55%
+    ),
+    #080808;
+}
+
+.stats-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 65px;
+}
+
+.stats-eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.stats-heading h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(27px, 4vw, 43px);
+  margin-top: 20px;
+  line-height: 1.4;
+}
+
+.stats-heading h2 span {
+  color: var(--gold);
+}
+
+.stats-heading p {
+  color: #9f978d;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.stats-grid {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  position: relative;
+  min-height: 245px;
+  padding: 30px 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.045),
+    rgba(255,255,255,0.01)
+  );
+  border: 1px solid rgba(214,173,96,0.18);
+  transition: 0.35s ease;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(214,173,96,0.65);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.stat-card:hover::after {
+  width: 100%;
+}
+
+.stat-icon {
+  color: var(--gold);
+  margin-bottom: 25px;
+}
+
+.stat-number {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(30px, 4vw, 43px);
+  color: var(--gold-light);
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+
+.stat-card h3 {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #fff;
+  line-height: 1.7;
+}
+
+.stat-card p {
+  color: #8f877d;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+.stats-note {
+  max-width: 1300px;
+  margin: 30px auto 0;
+  color: #71695f;
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (max-width: 950px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .stats-section {
+    padding: 75px 6%;
+  }
+
+  .stats-heading {
+    margin-bottom: 40px;
+  }
+
+  .stats-grid {
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-height: 220px;
+    padding: 22px 15px;
+  }
+
+  .stat-card h3 {
+    font-size: 9px;
+  }
+
+  .stat-card p {
+    font-size: 10px;
+  }
+}

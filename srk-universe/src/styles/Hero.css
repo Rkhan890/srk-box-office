@@ -1,0 +1,272 @@
+
+.hero-section {
+  position: relative;
+  min-height: 680px;
+  height: calc(100vh - 86px);
+  max-height: 900px;
+  width: 100%;
+  overflow: hidden;
+  background: #080808;
+  display: flex;
+  align-items: center;
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 25%;
+  transform: scale(1.02);
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 5, 5, 0.98) 0%,
+      rgba(5, 5, 5, 0.90) 28%,
+      rgba(5, 5, 5, 0.48) 58%,
+      rgba(5, 5, 5, 0.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #080808 0%,
+      transparent 25%,
+      transparent 80%,
+      rgba(0, 0, 0, 0.3) 100%
+    );
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1450px;
+  margin: auto;
+  padding: 50px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 35px;
+}
+
+.hero-pretitle {
+  color: #d2c2a7;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 15px;
+}
+
+.hero-content h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(42px, 6.5vw, 88px);
+  line-height: 1.12;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hero-content h1 span {
+  color: var(--gold);
+  text-shadow: 0 0 35px rgba(214, 173, 96, 0.2);
+}
+
+.hero-line {
+  height: 2px;
+  width: 90px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 28px 0;
+}
+
+.hero-description {
+  color: #c0b8ae;
+  max-width: 470px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.hero-primary-btn,
+.hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 23px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.hero-primary-btn {
+  background: var(--gold);
+  color: #090909;
+  border: 1px solid var(--gold);
+}
+
+.hero-primary-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(214, 173, 96, 0.2);
+}
+
+.hero-secondary-btn {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero-secondary-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.hero-credit {
+  margin-top: 45px;
+  color: #82786b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.hero-side-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 9px;
+  letter-spacing: 4px;
+  writing-mode: vertical-rl;
+}
+
+.hero-side-text span:first-child {
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 19px;
+}
+
+.hero-side-divider {
+  height: 70px;
+  width: 1px;
+  background: var(--gold);
+}
+
+.hero-bottom {
+  position: absolute;
+  z-index: 3;
+  bottom: 28px;
+  left: 7%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #a99a82;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.scroll-line {
+  height: 1px;
+  width: 65px;
+  background: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .hero-section {
+    height: auto;
+    min-height: 720px;
+    max-height: none;
+  }
+
+  .hero-background {
+    background-position: 62% center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5, 5, 5, 0.92),
+        rgba(5, 5, 5, 0.52)
+      ),
+      linear-gradient(
+        0deg,
+        #080808 0%,
+        transparent 70%
+      );
+  }
+
+  .hero-container {
+    padding: 90px 7% 100px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(40px, 10vw, 65px);
+  }
+
+  .hero-pretitle {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-side-text {
+    display: none;
+  }
+
+  .hero-credit {
+    font-size: 8px;
+    line-height: 1.8;
+  }
+
+  .hero-bottom {
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons a {
+    width: 100%;
+  }
+}

@@ -1,0 +1,52 @@
+.movie-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(145deg, #2b1015, #111);
+  border-radius: 8px;
+}
+
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.movie-card:hover .movie-poster img {
+  transform: scale(1.06);
+}
+
+.poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  color: var(--gold);
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #64212a, transparent 65%),
+    linear-gradient(145deg, #211014, #080808);
+}
+
+.poster-fallback span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  opacity: 0.7;
+}
+
+.poster-fallback h3 {
+  font-family: "Cinzel", serif;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.movie-poster.compact {
+  max-width: 360px;
+}
