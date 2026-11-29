@@ -1,0 +1,703 @@
+
+/* =========================================
+   SRK BOX OFFICE ARCHIVE
+   MOVIE DETAILS MODAL
+========================================= */
+
+.movie-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.movie-modal {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  max-height: min(650px, 90vh);
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid rgba(191, 219, 254, 0.7);
+  border-radius: 22px;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.25);
+  scrollbar-width: thin;
+  scrollbar-color: #bfdbfe transparent;
+}
+
+.movie-modal-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
+
+.movie-modal-close:hover {
+  color: #ffffff;
+  background: #2563eb;
+  border-color: #2563eb;
+  transform: rotate(90deg);
+}
+
+/* =========================================
+   MODAL LAYOUT
+========================================= */
+
+.movie-modal-content {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 35px;
+  padding: 38px;
+}
+
+/* =========================================
+   POSTER
+========================================= */
+
+.movie-modal-poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 2.85;
+  overflow: hidden;
+  background: #dbeafe;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+}
+
+.movie-modal-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-poster-placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(96, 165, 250, 0.35), transparent 35%),
+    linear-gradient(145deg, #eff6ff, #bfdbfe);
+}
+
+.modal-poster-placeholder::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -110px;
+  bottom: -110px;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 25px rgba(37, 99, 235, 0.04),
+    0 0 0 50px rgba(37, 99, 235, 0.03);
+}
+
+.modal-poster-placeholder svg {
+  position: relative;
+  z-index: 1;
+  color: #2563eb;
+}
+
+.modal-poster-placeholder span {
+  position: relative;
+  z-index: 1;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.modal-poster-placeholder h3 {
+  position: relative;
+  z-index: 1;
+  color: #1e3a8a;
+  font-family: "Outfit", sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.modal-poster-placeholder small {
+  position: relative;
+  z-index: 1;
+  color: #3b82f6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   MOVIE INFORMATION
+========================================= */
+
+.movie-modal-info {
+  min-width: 0;
+  padding-top: 10px;
+}
+
+.movie-modal-eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.3px;
+}
+
+.movie-modal-info h2 {
+  max-width: 430px;
+  color: #0f172a;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.movie-modal-year {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.movie-modal-year svg {
+  color: #3b82f6;
+}
+
+.modal-year-divider {
+  color: #cbd5e1;
+}
+
+.modal-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.modal-verdict svg {
+  flex-shrink: 0;
+}
+
+/* Verdict colors */
+
+.modal-verdict.verdict-all-time-blockbuster,
+.modal-verdict.verdict-blockbuster {
+  color: #047857;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.modal-verdict.verdict-superhit {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.modal-verdict.verdict-hit {
+  color: #0369a1;
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+
+.modal-verdict.verdict-above-average,
+.modal-verdict.verdict-average {
+  color: #a16207;
+  background: #fefce8;
+  border-color: #fde68a;
+}
+
+.modal-verdict.verdict-below-average {
+  color: #c2410c;
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.modal-verdict.verdict-flop,
+.modal-verdict.verdict-disaster {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.modal-verdict.verdict-unreleased {
+  color: #6d28d9;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+/* =========================================
+   BOX OFFICE STATS
+========================================= */
+
+.movie-modal-divider {
+  width: 100%;
+  height: 1px;
+  margin: 25px 0 20px;
+  background: #e2e8f0;
+}
+
+.modal-stats-heading {
+  margin-bottom: 17px;
+  color: #1e293b;
+  font-family: "Outfit", sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.movie-modal-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.modal-stat {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 14px 12px;
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: 11px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.modal-stat:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  transform: translateY(-2px);
+}
+
+.modal-stat-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  color: #2563eb;
+  background: #dbeafe;
+  border-radius: 9px;
+}
+
+.modal-stat > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.modal-stat span {
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.modal-stat strong {
+  color: #0f172a;
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.movie-modal-note {
+  margin-top: 18px;
+  color: #94a3b8;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 700px) {
+  .movie-modal-overlay {
+    padding: 16px;
+  }
+
+  .movie-modal {
+    max-width: 500px;
+    max-height: 92vh;
+    border-radius: 18px;
+  }
+
+  .movie-modal-content {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 22px;
+    padding: 25px;
+  }
+
+  .movie-modal-info {
+    padding-top: 5px;
+  }
+
+  .movie-modal-info h2 {
+    font-size: 26px;
+  }
+
+  .modal-stat {
+    padding: 11px 9px;
+  }
+
+  .modal-stat-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .modal-stat strong {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+  .movie-modal-overlay {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .movie-modal {
+    max-width: 400px;
+    max-height: 92vh;
+    border-radius: 16px;
+  }
+
+  .movie-modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 22px 18px;
+  }
+
+  .movie-modal-close {
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .movie-modal-poster {
+    width: 125px;
+    margin: 0 auto;
+    border-radius: 10px;
+  }
+
+  .modal-poster-placeholder {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .modal-poster-placeholder svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .modal-poster-placeholder h3 {
+    font-size: 15px;
+  }
+
+  .modal-poster-placeholder span {
+    font-size: 9px;
+  }
+
+  .modal-poster-placeholder small {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+  .movie-modal-info {
+    padding-top: 0;
+  }
+
+  .movie-modal-eyebrow {
+    font-size: 9px;
+  }
+
+  .movie-modal-info h2 {
+    padding-right: 15px;
+    font-size: 28px;
+  }
+
+  .movie-modal-year {
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+
+  .modal-verdict {
+    margin-top: 14px;
+  }
+
+  .movie-modal-divider {
+    margin: 20px 0 16px;
+  }
+
+  .modal-stats-heading {
+    font-size: 16px;
+  }
+
+  .movie-modal-stats {
+    gap: 9px;
+  }
+
+  .modal-stat {
+    gap: 8px;
+    padding: 11px 8px;
+    border-radius: 9px;
+  }
+
+  .modal-stat-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .modal-stat-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .modal-stat span {
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .modal-stat strong {
+    font-size: 13px;
+  }
+
+  .movie-modal-note {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-stat,
+  .movie-modal-close {
+    transition: none !important;
+  }
+}
+/* =========================================
+   MOVIE DETAILS MODAL — RESPONSIVE POLISH
+========================================= */
+
+.movie-modal-overlay {
+  padding: 20px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  padding-top: max(20px, env(safe-area-inset-top));
+}
+
+.movie-modal {
+  width: min(100%, 850px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.movie-modal-content {
+  min-width: 0;
+}
+
+.movie-modal-info {
+  min-width: 0;
+}
+
+.movie-modal-close {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* TABLET */
+@media (max-width: 700px) {
+  .movie-modal-overlay {
+    padding: 16px;
+  }
+
+  .movie-modal {
+    max-height: 92vh;
+    max-height: 92dvh;
+  }
+
+  .movie-modal-content {
+    gap: 22px;
+  }
+
+  .movie-modal-poster {
+    width: 170px;
+    flex-shrink: 0;
+  }
+
+  .movie-modal-info {
+    flex: 1;
+  }
+
+  .movie-modal-stats {
+    gap: 12px;
+  }
+
+  .modal-stat {
+    min-width: 0;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 520px) {
+  .movie-modal-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .movie-modal {
+    width: 100%;
+    max-height: 94vh;
+    max-height: 94dvh;
+    border-radius: 20px;
+  }
+
+  .movie-modal-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 18px;
+    text-align: center;
+  }
+
+  .movie-modal-poster {
+    width: 125px;
+    max-width: 40%;
+    margin: 0 auto;
+  }
+
+  .movie-modal-info {
+    width: 100%;
+  }
+
+  .movie-modal-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .movie-modal-info h2 {
+    font-size: clamp(23px, 7vw, 32px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .movie-modal-year {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .modal-verdict {
+    justify-content: center;
+  }
+
+  .movie-modal-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .modal-stat {
+    padding: 13px 10px;
+    border-radius: 12px;
+  }
+
+  .modal-stat h4,
+  .modal-stat p {
+    overflow-wrap: anywhere;
+  }
+
+  .movie-modal-note {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .movie-modal-close {
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+  .movie-modal-content {
+    padding: 22px 14px;
+    gap: 15px;
+  }
+
+  .movie-modal-poster {
+    width: 110px;
+  }
+
+  .movie-modal-stats {
+    gap: 8px;
+  }
+
+  .modal-stat {
+    padding: 11px 8px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .movie-modal,
+  .movie-modal-overlay,
+  .movie-modal-content,
+  .movie-modal-close {
+    animation: none !important;
+    transition: none !important;
+  }
+}

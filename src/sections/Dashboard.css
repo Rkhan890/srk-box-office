@@ -1,0 +1,393 @@
+
+
+/* =========================================
+   SRK BOX OFFICE ARCHIVE
+   DASHBOARD SECTION
+   PREMIUM WHITE + BLUE THEME
+========================================= */
+
+.dashboard {
+  position: relative;
+  width: 100%;
+  padding: 110px 0 100px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.dashboard-heading {
+  max-width: 650px;
+  margin-bottom: 48px;
+}
+
+.dashboard-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.dashboard-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  border-radius: 5px;
+  background: #2563eb;
+}
+
+.dashboard-heading h2 {
+  margin-top: 17px;
+
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(36px, 5vw, 55px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2px;
+
+  color: #0f172a;
+}
+
+.dashboard-heading h2 span {
+  color: #2563eb;
+}
+
+.dashboard-heading p {
+  max-width: 520px;
+  margin-top: 16px;
+
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   DASHBOARD GRID
+========================================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* =========================================
+   DASHBOARD CARD
+========================================= */
+
+.dashboard-card {
+  position: relative;
+  min-width: 0;
+  min-height: 205px;
+  padding: 23px 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f8fbff 100%
+  );
+
+  border: 1px solid #e7eef8;
+  border-radius: 20px;
+
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.035);
+
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  border-color: #bfdbfe;
+
+  box-shadow:
+    0 15px 35px rgba(37, 99, 235, 0.09),
+    0 4px 10px rgba(15, 23, 42, 0.025);
+}
+
+/* CARD TOP */
+
+.dashboard-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dashboard-card-label {
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* ICON */
+
+.dashboard-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.dashboard-card:hover .dashboard-icon {
+  color: #ffffff;
+  background: #2563eb;
+  transform: rotate(-5deg);
+}
+
+/* VALUE */
+
+.dashboard-value {
+  margin-top: 25px;
+
+  font-family: "Outfit", sans-serif;
+  color: #0f172a;
+
+  font-size: clamp(23px, 2.2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  line-height: 1.1;
+
+  overflow-wrap: anywhere;
+}
+
+/* DESCRIPTION */
+
+.dashboard-description {
+  margin-top: 9px;
+
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* BOTTOM ACCENT */
+
+.dashboard-card-line {
+  position: absolute;
+  left: 20px;
+  bottom: 0;
+
+  width: 35px;
+  height: 3px;
+
+  background: linear-gradient(90deg, #2563eb, #93c5fd);
+  border-radius: 5px 5px 0 0;
+
+  transition: width 250ms ease;
+}
+
+.dashboard-card:hover .dashboard-card-line {
+  width: calc(100% - 40px);
+}
+
+/* =========================================
+   DATA NOTE
+========================================= */
+
+.dashboard-note {
+  margin-top: 25px;
+
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dashboard-card {
+    min-height: 190px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 80px 0;
+  }
+
+  .dashboard-container {
+    padding: 0 5%;
+  }
+
+  .dashboard-heading {
+    margin-bottom: 35px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dashboard-card {
+    min-height: 185px;
+    padding: 19px 17px;
+  }
+
+  .dashboard-value {
+    font-size: 28px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 70px 0;
+  }
+
+  .dashboard-container {
+    padding: 0 18px;
+  }
+
+  .dashboard-heading {
+    margin-bottom: 30px;
+  }
+
+  .dashboard-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.8px;
+  }
+
+  .dashboard-heading h2 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+  }
+
+  .dashboard-heading p {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .dashboard-card {
+    min-height: 165px;
+    padding: 16px 13px;
+    border-radius: 16px;
+  }
+
+  .dashboard-card-label {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
+  .dashboard-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .dashboard-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .dashboard-value {
+    margin-top: 23px;
+    font-size: clamp(21px, 6vw, 27px);
+  }
+
+  .dashboard-description {
+    font-size: 10px;
+  }
+
+  .dashboard-card-line {
+    left: 13px;
+  }
+
+  .dashboard-card:hover .dashboard-card-line {
+    width: calc(100% - 26px);
+  }
+
+  .dashboard-note {
+    font-size: 10px;
+    margin-top: 20px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL PHONES
+========================================= */
+
+@media (max-width: 350px) {
+  .dashboard-container {
+    padding: 0 14px;
+  }
+
+  .dashboard-grid {
+    gap: 9px;
+  }
+
+  .dashboard-card {
+    padding: 14px 11px;
+  }
+
+  .dashboard-card-label {
+    font-size: 7px;
+  }
+
+  .dashboard-value {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-card,
+  .dashboard-icon,
+  .dashboard-card-line {
+    transition: none !important;
+  }
+}

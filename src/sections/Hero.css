@@ -1,0 +1,711 @@
+/* =========================================
+   SRK BOX OFFICE ARCHIVE
+   HERO SECTION
+   PREMIUM WHITE + BLUE THEME
+========================================= */
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100svh - 80px);
+  width: 100%;
+  overflow: hidden;
+  background: #f8fbff;
+  isolation: isolate;
+}
+
+/* =========================================
+   BACKGROUND ATMOSPHERE
+========================================= */
+
+.hero-bg-glow {
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(96, 165, 250, 0.20) 0%,
+    rgba(147, 197, 253, 0.10) 35%,
+    transparent 70%
+  );
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.8),
+    transparent 90%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =========================================
+   HERO CONTAINER
+========================================= */
+
+.hero-container {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  min-height: inherit;
+  margin: 0 auto;
+  padding: 60px 6% 100px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 650px;
+}
+
+/* EYEBROW */
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #2563eb;
+  border-radius: 2px;
+}
+
+/* TITLE */
+
+.hero-title {
+  margin-top: 26px;
+
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(64px, 8vw, 112px);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -7px;
+
+  color: #0f172a;
+}
+
+.hero-title span {
+  display: block;
+  margin-top: 12px;
+
+  background: linear-gradient(
+    110deg,
+    #1d4ed8 0%,
+    #3b82f6 45%,
+    #60a5fa 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* DESCRIPTION */
+
+.hero-description {
+  max-width: 490px;
+  margin-top: 28px;
+
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+/* PRIMARY BUTTON */
+
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  min-height: 54px;
+  padding: 0 24px;
+
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.20);
+
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.hero-btn-primary span {
+  font-size: 17px;
+  transition: transform 220ms ease;
+}
+
+.hero-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.30);
+}
+
+.hero-btn-primary:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* SECONDARY BUTTON */
+
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 54px;
+  padding: 0 22px;
+
+  border: 1px solid #dbe5f3;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.hero-btn-secondary:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #93c5fd;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   HERO STATS
+========================================= */
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  margin-top: 55px;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-stat-number {
+  font-family: "Outfit", sans-serif;
+  color: #0f172a;
+
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.hero-stat-label {
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.hero-stat-divider {
+  width: 1px;
+  height: 38px;
+  background: #dbe5f3;
+}
+
+/* =========================================
+   HERO VISUAL / IMAGE
+========================================= */
+
+.hero-visual {
+  position: relative;
+  min-width: 0;
+  height: 600px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* IMAGE GLOW */
+
+.hero-image-glow {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.22),
+    rgba(147, 197, 253, 0.10) 45%,
+    transparent 75%
+  );
+
+  filter: blur(45px);
+}
+
+/* IMAGE WRAPPER */
+
+.hero-image-wrapper {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+  max-width: 560px;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  overflow: hidden;
+}
+
+/* IMAGE */
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter: drop-shadow(0 25px 45px rgba(15, 23, 42, 0.12));
+
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* =========================================
+   FLOATING CARD
+========================================= */
+
+.hero-floating-card {
+  position: absolute;
+  right: 0;
+  bottom: 100px;
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 175px;
+  padding: 20px 22px;
+
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(219, 234, 254, 0.95);
+  border-radius: 18px;
+
+  box-shadow:
+    0 15px 40px rgba(15, 23, 42, 0.08),
+    0 2px 8px rgba(37, 99, 235, 0.04);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.floating-card-label {
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.floating-card-title {
+  color: #1d4ed8;
+  font-family: "Outfit", sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.floating-card-line {
+  width: 35px;
+  height: 3px;
+
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2563eb, #93c5fd);
+}
+
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 28px;
+  left: 6%;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.scroll-line {
+  width: 45px;
+  height: 1px;
+  background: #bfdbfe;
+  overflow: hidden;
+  position: relative;
+}
+
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  width: 40%;
+  background: #2563eb;
+
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .hero-container {
+    padding-left: 5%;
+    padding-right: 5%;
+    gap: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(65px, 8vw, 95px);
+    letter-spacing: -5px;
+  }
+
+  .hero-visual {
+    height: 540px;
+  }
+
+  .hero-floating-card {
+    right: -5px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr 0.9fr;
+    padding-top: 65px;
+    padding-bottom: 90px;
+  }
+
+  .hero-title {
+    font-size: clamp(60px, 9vw, 85px);
+    letter-spacing: -4px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-visual {
+    height: 470px;
+  }
+
+  .hero-stats {
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .hero-stat-number {
+    font-size: 23px;
+  }
+
+  .hero-stat-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hero-floating-card {
+    bottom: 65px;
+    min-width: 145px;
+    padding: 16px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 45px 22px 90px;
+    gap: 0;
+  }
+
+  /* TEXT */
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero-eyebrow::before {
+    width: 20px;
+  }
+
+  .hero-title {
+    margin-top: 22px;
+
+    font-size: clamp(57px, 15vw, 82px);
+    line-height: 0.92;
+    letter-spacing: -4px;
+  }
+
+  .hero-title span {
+    margin-top: 8px;
+  }
+
+  .hero-description {
+    max-width: 420px;
+    margin-top: 20px;
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* BUTTONS */
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    min-height: 48px;
+    padding: 0 17px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+
+  /* STATS */
+
+  .hero-stats {
+    gap: 16px;
+    margin-top: 35px;
+  }
+
+  .hero-stat-number {
+    font-size: 23px;
+  }
+
+  .hero-stat-label {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .hero-stat-divider {
+    height: 32px;
+  }
+
+  /* IMAGE */
+
+  .hero-visual {
+    width: 100%;
+    height: 440px;
+    margin-top: 15px;
+  }
+
+  .hero-image-wrapper {
+    width: 100%;
+    max-width: 430px;
+  }
+
+  .hero-image {
+    object-position: center bottom;
+  }
+
+  .hero-image-glow {
+    width: 90%;
+    height: 80%;
+  }
+
+  /* FLOATING CARD */
+
+  .hero-floating-card {
+    right: 0;
+    bottom: 45px;
+
+    min-width: 135px;
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+
+  .floating-card-title {
+    font-size: 21px;
+  }
+
+  .floating-card-label {
+    font-size: 8px;
+  }
+
+  /* SCROLL */
+
+  .hero-scroll-indicator {
+    left: 22px;
+    bottom: 25px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .hero-container {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .hero-title {
+    font-size: 55px;
+    letter-spacing: -3px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100%;
+  }
+
+  .hero-stats {
+    justify-content: space-between;
+    gap: 9px;
+  }
+
+  .hero-stat-number {
+    font-size: 20px;
+  }
+
+  .hero-stat-label {
+    font-size: 7px;
+  }
+
+  .hero-visual {
+    height: 360px;
+  }
+
+  .hero-floating-card {
+    bottom: 30px;
+    right: -2px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line::after {
+    animation: none;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary,
+  .hero-btn-primary span {
+    transition: none;
+  }
+}

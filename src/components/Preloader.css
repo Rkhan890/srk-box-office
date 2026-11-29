@@ -1,0 +1,370 @@
+
+/* =========================================
+   SRK ARCHIVE — THE JOURNEY PRELOADER
+========================================= */
+
+.journey-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 50%, #173d78 0%, transparent 48%),
+    linear-gradient(135deg, #050e20, #0b2043 55%, #050d1d);
+
+  opacity: 1;
+  visibility: visible;
+}
+
+.loader-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.13;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+.loader-topline {
+  position: absolute;
+  top: 30px;
+  left: 5%;
+  right: 5%;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  color: #9bb5d8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Scene */
+
+.journey-scene {
+  position: relative;
+  width: min(900px, 100%);
+  height: min(48vh, 430px);
+  min-height: 260px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.scene-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 55%;
+  height: 65%;
+
+  transform: translateX(-50%);
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(65, 137, 255, 0.3),
+    transparent 70%
+  );
+
+  filter: blur(25px);
+  animation: sceneGlow 3s ease-in-out infinite alternate;
+}
+
+/* Characters */
+
+.journey-character {
+  position: absolute;
+  bottom: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 42%;
+  height: 100%;
+  opacity: 0;
+}
+
+.journey-character img {
+  display: block;
+  width: 100%;
+  height: 90%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.25));
+}
+
+.young-character {
+  left: 5%;
+  animation: youngEnter 1.8s cubic-bezier(.2,.8,.2,1) .3s forwards,
+             youngHandshake .7s ease 2.4s forwards;
+}
+
+.king-character {
+  right: 5%;
+  animation: kingEnter 1.8s cubic-bezier(.2,.8,.2,1) .3s forwards,
+             kingHandshake .7s ease 2.4s forwards;
+}
+
+.character-label {
+  position: absolute;
+  bottom: -3px;
+
+  color: #b8d4ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+
+  opacity: 0;
+  animation: labelReveal .6s ease 1.8s forwards;
+}
+
+/* Handshake moment */
+
+.handshake-flash {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+  background: #fff6d8;
+
+  opacity: 0;
+  box-shadow: 0 0 0 0 rgba(255, 218, 130, 0.7);
+
+  animation: handshakeFlash .9s ease 3.05s forwards;
+}
+
+.handshake-ring {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(255, 226, 163, 0.9);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+  opacity: 0;
+
+  animation: handshakeRing 1s ease 3.05s forwards;
+}
+
+/* Title */
+
+.journey-title {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 12px;
+  text-align: center;
+
+  opacity: 0;
+  animation: titleReveal 1s ease 3.45s forwards;
+}
+
+.journey-eyebrow {
+  color: #a8caff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.journey-title h1 {
+  margin: 12px 0;
+
+  color: #fff;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(27px, 5vw, 49px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -1px;
+}
+
+.journey-title h1 span {
+  display: block;
+  color: #b9d5ff;
+}
+
+.journey-title p {
+  margin: 15px 0 0;
+
+  color: #92aaca;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Progress */
+
+.loader-bottom {
+  position: absolute;
+  bottom: 35px;
+  width: min(320px, 75%);
+}
+
+.loader-progress {
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.loader-progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #60a5fa, #fff0bd);
+  box-shadow: 0 0 12px #60a5fa;
+
+  animation: progressRun 5.2s linear forwards;
+}
+
+.loader-bottom-text {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+
+  color: #8da8ce;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* Animations */
+
+@keyframes youngEnter {
+  from { opacity: 0; transform: translateX(-100px); }
+  to { opacity: 1; transform: translateX(15%); }
+}
+
+@keyframes kingEnter {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(-15%); }
+}
+
+@keyframes youngHandshake {
+  to { transform: translateX(23%) scale(1.035); }
+}
+
+@keyframes kingHandshake {
+  to { transform: translateX(-23%) scale(1.035); }
+}
+
+@keyframes handshakeFlash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(2.5); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(5); }
+}
+
+@keyframes handshakeRing {
+  0% { opacity: .9; transform: translate(-50%, -50%) scale(.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(7); }
+}
+
+@keyframes titleReveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes labelReveal {
+  to { opacity: 1; }
+}
+
+@keyframes sceneGlow {
+  from { opacity: .5; transform: translateX(-50%) scale(.9); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.12); }
+}
+
+@keyframes progressRun {
+  to { width: 100%; }
+}
+
+@keyframes loaderExit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.025);
+  }
+}
+
+.journey-loader.loader-exit {
+  animation: loaderExit .7s ease forwards;
+  pointer-events: none;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .loader-topline {
+    top: 20px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .journey-scene {
+    height: 38vh;
+    min-height: 230px;
+  }
+
+  .journey-character {
+    width: 48%;
+  }
+
+  .young-character {
+    left: 0;
+  }
+
+  .king-character {
+    right: 0;
+  }
+
+  .journey-title h1 {
+    font-size: clamp(26px, 8vw, 38px);
+  }
+
+  .journey-title p {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .journey-eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .loader-bottom {
+    bottom: 25px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-loader *,
+  .journey-loader *::before,
+  .journey-loader *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
