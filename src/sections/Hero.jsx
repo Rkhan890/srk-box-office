@@ -1,112 +1,362 @@
-
 import { motion } from "framer-motion";
 import srkHero from "../assets/hero/srk-hero.png";
 import "./Hero.css";
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const revealVariants = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.75,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const stats = [
+  {
+    number: "30+",
+    label: "YEARS IN CINEMA",
+  },
+  {
+    number: "100+",
+    label: "FILM CREDITS",
+  },
+  {
+    number: "GLOBAL",
+    label: "CULTURAL ICON",
+  },
+];
+
 function Hero() {
   return (
     <section className="hero" id="overview">
-      <div className="hero-bg-glow" />
-      <div className="hero-grid" />
+      {/* =================================
+          BACKGROUND ATMOSPHERE
+      ================================= */}
+
+      <div className="hero-background">
+        <div className="hero-bg-glow" />
+        <div className="hero-bg-glow hero-bg-glow-secondary" />
+
+        <div className="hero-grid" />
+
+        <div className="hero-orbit hero-orbit-one" />
+        <div className="hero-orbit hero-orbit-two" />
+
+        <div className="hero-noise" />
+      </div>
+
+      {/* =================================
+          MAIN CONTAINER
+      ================================= */}
 
       <div className="hero-container">
-        {/* LEFT CONTENT */}
+        {/* =================================
+            LEFT — CONTENT
+        ================================= */}
+
         <motion.div
           className="hero-content"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
         >
-          <span className="hero-eyebrow">
-            THE LEGACY OF INDIAN CINEMA
-          </span>
+          {/* Eyebrow */}
 
-          <h1 className="hero-title">
-            SHAH RUKH
-            <span>KHAN.</span>
-          </h1>
+          <motion.div
+            className="hero-eyebrow"
+            variants={revealVariants}
+          >
+            <span className="hero-eyebrow-dot" />
 
-          <p className="hero-description">
-            From iconic beginnings to global dominance.
-            Explore the cinematic journey, box office records
-            and legacy of the King of Bollywood.
-          </p>
+            <span>THE LEGACY OF INDIAN CINEMA</span>
 
-          <div className="hero-actions">
-            <a href="#filmography" className="hero-btn-primary">
-              Explore Filmography
-              <span>↗</span>
+            <span className="hero-eyebrow-line" />
+          </motion.div>
+
+          {/* Title */}
+
+          <motion.div
+            className="hero-heading-wrap"
+            variants={revealVariants}
+          >
+            <span className="hero-heading-overline">
+              A LEGACY THAT DEFINES GENERATIONS
+            </span>
+
+            <h1 className="hero-title">
+              <span className="hero-title-white">
+                SHAH RUKH
+              </span>
+
+              <span className="hero-title-blue">
+                KHAN
+                <span className="hero-title-period">.</span>
+              </span>
+            </h1>
+
+            <div className="hero-title-decoration">
+              <span className="hero-title-decoration-line" />
+
+              <span className="hero-title-decoration-text">
+                THE KING
+              </span>
+
+              <span className="hero-title-decoration-line" />
+            </div>
+          </motion.div>
+
+          {/* Description */}
+
+          <motion.p
+            className="hero-description"
+            variants={revealVariants}
+          >
+            Three decades of unforgettable cinema.
+            A journey from the first frame to worldwide
+            superstardom. Discover the films, records,
+            milestones and the legacy of a phenomenon.
+          </motion.p>
+
+          {/* Actions */}
+
+          <motion.div
+            className="hero-actions"
+            variants={revealVariants}
+          >
+            <a
+              href="#filmography"
+              className="hero-btn-primary"
+            >
+              <span className="hero-btn-text">
+                EXPLORE FILMOGRAPHY
+              </span>
+
+              <span className="hero-btn-icon">
+                ↗
+              </span>
             </a>
 
-            <a href="#box-office" className="hero-btn-secondary">
-              Box Office Records
+            <a
+              href="#box-office"
+              className="hero-btn-secondary"
+            >
+              <span className="hero-btn-secondary-icon">
+                ◈
+              </span>
+
+              <span>BOX OFFICE RECORDS</span>
             </a>
-          </div>
+          </motion.div>
 
-          <div className="hero-stats">
-            <div className="hero-stat">
-              <span className="hero-stat-number">30+</span>
-              <span className="hero-stat-label">YEARS OF CINEMA</span>
-            </div>
+          {/* Stats */}
 
-            <div className="hero-stat-divider" />
+          <motion.div
+            className="hero-stats"
+            variants={revealVariants}
+          >
+            {stats.map((stat, index) => (
+              <div
+                className="hero-stat"
+                key={stat.label}
+              >
+                <span className="hero-stat-number">
+                  {stat.number}
+                </span>
 
-            <div className="hero-stat">
-              <span className="hero-stat-number">100+</span>
-              <span className="hero-stat-label">FILM CREDITS</span>
-            </div>
+                <span className="hero-stat-label">
+                  {stat.label}
+                </span>
 
-            <div className="hero-stat-divider" />
+                {index !== stats.length - 1 && (
+                  <span className="hero-stat-divider" />
+                )}
+              </div>
+            ))}
+          </motion.div>
 
-            <div className="hero-stat">
-              <span className="hero-stat-number">GLOBAL</span>
-              <span className="hero-stat-label">SUPERSTAR</span>
-            </div>
-          </div>
+          {/* Bottom metadata */}
+
+          <motion.div
+            className="hero-content-footer"
+            variants={revealVariants}
+          >
+            <span className="hero-content-footer-dot" />
+
+            <span>
+              CELEBRATING THE CINEMATIC JOURNEY
+            </span>
+          </motion.div>
         </motion.div>
 
-        {/* RIGHT IMAGE */}
+        {/* =================================
+            RIGHT — CINEMATIC VISUAL
+        ================================= */}
+
         <motion.div
           className="hero-visual"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
+          initial={{
+            opacity: 0,
+            x: 45,
+            scale: 0.96,
+          }}
+          animate={{
+            opacity: 1,
+            x: 0,
+            scale: 1,
+          }}
+          transition={{
+            duration: 1.1,
+            delay: 0.3,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         >
-          <div className="hero-image-glow" />
+          {/* Visual background */}
 
-          <div className="hero-image-wrapper">
-            <img
-              src={srkHero}
-              alt="Shah Rukh Khan cinematic portrait"
-              className="hero-image"
-            />
+          <div className="hero-visual-backdrop" />
+
+          <div className="hero-visual-glow" />
+
+          <div className="hero-visual-glow-inner" />
+
+          {/* Decorative circle */}
+
+          <div className="hero-image-orbit">
+            <div className="hero-orbit-dot" />
           </div>
+
+          {/* Image frame */}
+
+          <div className="hero-image-frame">
+            <div className="hero-image-frame-top" />
+
+            <div className="hero-image-wrapper">
+              <img
+                src={srkHero}
+                alt="Shah Rukh Khan — The King of Bollywood"
+                className="hero-image"
+                fetchPriority="high"
+              />
+
+              <div className="hero-image-overlay" />
+
+              <div className="hero-image-light" />
+            </div>
+
+            {/* Image corner accents */}
+
+            <span className="hero-corner hero-corner-tl" />
+            <span className="hero-corner hero-corner-tr" />
+            <span className="hero-corner hero-corner-bl" />
+            <span className="hero-corner hero-corner-br" />
+          </div>
+
+          {/* Floating legacy card */}
 
           <motion.div
             className="hero-floating-card"
-            animate={{ y: [0, -8, 0] }}
+            animate={{
+              y: [0, -8, 0],
+            }}
             transition={{
-              duration: 4,
+              duration: 5,
               repeat: Infinity,
               ease: "easeInOut",
             }}
           >
-            <span className="floating-card-label">
-              BOX OFFICE LEGACY
-            </span>
+            <div className="floating-card-top">
+              <span className="floating-card-indicator" />
 
-            <span className="floating-card-title">
-              THE KING
-            </span>
+              <span className="floating-card-label">
+                CINEMATIC LEGACY
+              </span>
+            </div>
 
-            <span className="floating-card-line" />
+            <div className="floating-card-main">
+              <span className="floating-card-title">
+                THE KING
+              </span>
+
+              <span className="floating-card-crown">
+                ♛
+              </span>
+            </div>
+
+            <div className="floating-card-bottom">
+              <span>INDIA</span>
+
+              <span className="floating-card-separator">
+                /
+              </span>
+
+              <span>THE WORLD</span>
+            </div>
+
+            <span className="floating-card-accent" />
           </motion.div>
+
+          {/* Vertical label */}
+
+          <div className="hero-vertical-label">
+            <span>SHAH RUKH KHAN</span>
+            <span className="hero-vertical-line" />
+            <span>LEGEND · 001</span>
+          </div>
+
+          {/* Image signature */}
+
+          <div className="hero-image-signature">
+            <span className="signature-line" />
+
+            <span>THE ONE & ONLY</span>
+          </div>
         </motion.div>
       </div>
 
-      <div className="hero-scroll-indicator">
-        <span>SCROLL TO EXPLORE</span>
-        <div className="scroll-line" />
+      {/* =================================
+          SCROLL INDICATOR
+      ================================= */}
+
+      <motion.a
+        href="#filmography"
+        className="hero-scroll-indicator"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+      >
+        <span className="hero-scroll-text">
+          SCROLL TO DISCOVER
+        </span>
+
+        <span className="hero-scroll-track">
+          <span className="hero-scroll-progress" />
+        </span>
+
+        <span className="hero-scroll-arrow">
+          ↓
+        </span>
+      </motion.a>
+
+      {/* Right-side index */}
+
+      <div className="hero-section-index">
+        <span>01</span>
+        <span className="hero-section-index-line" />
+        <span>OVERVIEW</span>
       </div>
     </section>
   );
