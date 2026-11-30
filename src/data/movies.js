@@ -65,7 +65,7 @@ const movieRows = [
   [2023, "Jawan", 643.14, 1150.00, 46.57, "All-Time Blockbuster"],
   [2023, "Pathaan", 543.00, 1050.00, 47.88, "All-Time Blockbuster"],
   [2018, "Zero", 90.28, 185.99, 10.00, "Disaster"],
-  [2017, "Raees", 137.51, 272.52, 13.50, "Semi-Hit"],
+  [2017, "Raees", 137.51, 272.52, 13.50, "Semi Hit"],
   [2017, "Jab Harry Met Sejal", 64.33, 153.43, 10.00, "Flop"],
   [2016, "Dear Zindagi", 66.47, 138.91, 6.00, "Above Average"],
   [2016, "Fan", 84.03, 184.93, 10.08, "Flop"],
@@ -110,7 +110,7 @@ const movieRows = [
   [1996, "English Babu Desi Mem", 3.78, 6.89, 0.14, "Flop"],
   [1996, "Army", 6.59, 11.34, 0.09, "Average"],
   [1995, "Dilwale Dulhania Le Jayenge", 53.31, 103.17, 4.80, "All-Time Blockbuster"],
-  [1995, "Zamaana Deewana", 4.67, 8.32, 0.15, "Blockbuster"],
+  [1995, "Zamaana Deewana", 4.67, 8.32, 0.15, "Superhit"],
   [1995, "Karan Arjun", 25.29, 43.64, 0.50, "All-Time Blockbuster"],
   [1995, "Trimurti", 8.58, 15.56, 0.38, "Flop"],
   [1995, "Guddu", 2.55, 4.48, 0.07, "Below Average"],
@@ -124,7 +124,7 @@ const movieRows = [
   [1992, "Dil Aashna Hai", null, null, null, "Flop"],
   [1992, "Raju Ban Gaya Gentleman", null, null, null, "Hit"],
   [1992, "Chamatkar", null, null, null, "Below Average"],
-  [1992, "Deewana", 7.75, 9.15, null, "Superhit", true],
+ [1992, "Deewana", 7.75, 9.15, null, "Blockbuster", true],
 ];
 
 const slugify = (title) =>

@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -22,6 +21,7 @@ const verdicts = [
   "Blockbuster",
   "Superhit",
   "Hit",
+  "Semi Hit",
   "Above Average",
   "Average",
   "Below Average",
@@ -56,6 +56,7 @@ function Filmography() {
   const filteredMovies = useMemo(() => {
     let result = [...movies];
 
+    // SEARCH
     if (search.trim()) {
       const query = search.toLowerCase().trim();
 
@@ -64,18 +65,21 @@ function Filmography() {
       );
     }
 
+    // YEAR FILTER
     if (selectedYear !== "All Years") {
       result = result.filter(
         (movie) => movie.year === Number(selectedYear)
       );
     }
 
+    // VERDICT FILTER
     if (selectedVerdict !== "All Verdicts") {
       result = result.filter(
         (movie) => movie.verdict === selectedVerdict
       );
     }
 
+    // SORTING
     if (sortBy === "latest") {
       result.sort((a, b) => b.year - a.year || b.id - a.id);
     } else if (sortBy === "oldest") {
@@ -91,7 +95,8 @@ function Filmography() {
 
   const displayedMovies = filteredMovies.slice(0, visibleCount);
 
-  const remainingMovies = filteredMovies.length - displayedMovies.length;
+  const remainingMovies =
+    filteredMovies.length - displayedMovies.length;
 
   const loadMoreMovies = () => {
     setVisibleCount((prev) =>
@@ -147,6 +152,7 @@ function Filmography() {
           {/* SEARCH & FILTERS */}
           <div className="filmography-toolbar">
 
+            {/* SEARCH */}
             <div className="filmography-search">
               <Search size={19} />
 
@@ -164,6 +170,7 @@ function Filmography() {
               {search && (
                 <button
                   className="search-clear"
+                  type="button"
                   onClick={() => {
                     setSearch("");
                     resetPagination();
@@ -177,7 +184,7 @@ function Filmography() {
 
             <div className="filmography-filters">
 
-              {/* YEAR */}
+              {/* YEAR FILTER */}
               <div className="filter-select">
                 <SlidersHorizontal size={16} />
 
@@ -197,7 +204,7 @@ function Filmography() {
                 </select>
               </div>
 
-              {/* VERDICT */}
+              {/* VERDICT FILTER */}
               <div className="filter-select">
                 <select
                   value={selectedVerdict}
@@ -226,7 +233,10 @@ function Filmography() {
                   aria-label="Sort movies"
                 >
                   {sortOptions.map((option) => (
-                    <option key={option.value} value={option.value}>
+                    <option
+                      key={option.value}
+                      value={option.value}
+                    >
                       {option.label}
                     </option>
                   ))}
@@ -252,6 +262,7 @@ function Filmography() {
             {hasActiveFilters && (
               <button
                 className="clear-filters"
+                type="button"
                 onClick={clearFilters}
               >
                 Clear filters <X size={15} />
@@ -342,7 +353,11 @@ function Filmography() {
                     <div className="load-more-progress">
                       <span
                         style={{
-                          width: `${(displayedMovies.length / filteredMovies.length) * 100}%`,
+                          width: `${
+                            (displayedMovies.length /
+                              filteredMovies.length) *
+                            100
+                          }%`,
                         }}
                       />
                     </div>
@@ -358,7 +373,11 @@ function Filmography() {
                     <span>
                       Load More Movies
                       <small>
-                        {Math.min(LOAD_MORE_COUNT, remainingMovies)} more to explore
+                        {Math.min(
+                          LOAD_MORE_COUNT,
+                          remainingMovies
+                        )}{" "}
+                        more to explore
                       </small>
                     </span>
 
@@ -368,24 +387,26 @@ function Filmography() {
               )}
 
               {/* ALL MOVIES EXPLORED */}
-              {remainingMovies === 0 && filteredMovies.length > INITIAL_MOVIES && (
-                <motion.div
-                  className="filmography-complete"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                >
-                  <span className="complete-line" />
+              {remainingMovies === 0 &&
+                filteredMovies.length > INITIAL_MOVIES && (
+                  <motion.div
+                    className="filmography-complete"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                  >
+                    <span className="complete-line" />
 
-                  <p>
-                    You've explored the complete filmography
-                  </p>
+                    <p>
+                      You've explored the complete filmography
+                    </p>
 
-                  <span className="complete-line" />
-                </motion.div>
-              )}
+                    <span className="complete-line" />
+                  </motion.div>
+                )}
 
             </>
           ) : (
+            /* EMPTY STATE */
             <div className="filmography-empty">
               <Search size={34} />
 
@@ -395,7 +416,10 @@ function Filmography() {
                 Try another movie name or change your filters.
               </p>
 
-              <button onClick={clearFilters}>
+              <button
+                type="button"
+                onClick={clearFilters}
+              >
                 Reset filters
               </button>
             </div>

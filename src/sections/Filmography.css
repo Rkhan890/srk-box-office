@@ -1,4 +1,3 @@
-
 /* =========================================
    SRK BOX OFFICE ARCHIVE
    FILMOGRAPHY SECTION
@@ -92,7 +91,9 @@
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .filmography-search:focus-within {
@@ -311,7 +312,9 @@
   transform: scale(1.07);
 }
 
-/* POSTER PLACEHOLDER */
+/* =========================================
+   POSTER PLACEHOLDER
+========================================= */
 
 .poster-placeholder {
   position: relative;
@@ -396,7 +399,9 @@
   letter-spacing: 2.2px;
 }
 
-/* YEAR BADGE */
+/* =========================================
+   YEAR BADGE
+========================================= */
 
 .movie-year {
   position: absolute;
@@ -436,7 +441,9 @@
   -webkit-line-clamp: 2;
 }
 
-/* VERDICT BADGE */
+/* =========================================
+   VERDICT BADGE
+========================================= */
 
 .movie-verdict {
   display: inline-flex;
@@ -453,7 +460,11 @@
   white-space: nowrap;
 }
 
-/* VERDICT COLORS */
+/* =========================================
+   VERDICT COLORS
+========================================= */
+
+/* BLOCKBUSTER */
 
 .verdict-all-time-blockbuster,
 .verdict-blockbuster {
@@ -462,17 +473,31 @@
   border-color: #a7f3d0;
 }
 
+/* SUPERHIT */
+
 .verdict-superhit {
   color: #1d4ed8;
   background: #eff6ff;
   border-color: #bfdbfe;
 }
 
+/* HIT */
+
 .verdict-hit {
   color: #0369a1;
   background: #f0f9ff;
   border-color: #bae6fd;
 }
+
+/* SEMI HIT */
+
+.verdict-semi-hit {
+  color: #7c3aed;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+/* ABOVE AVERAGE / AVERAGE */
 
 .verdict-above-average,
 .verdict-average {
@@ -481,11 +506,15 @@
   border-color: #fde68a;
 }
 
+/* BELOW AVERAGE */
+
 .verdict-below-average {
   color: #c2410c;
   background: #fff7ed;
   border-color: #fed7aa;
 }
+
+/* FLOP / DISASTER */
 
 .verdict-flop,
 .verdict-disaster {
@@ -493,6 +522,8 @@
   background: #fef2f2;
   border-color: #fecaca;
 }
+
+/* UNRELEASED */
 
 .verdict-unreleased {
   color: #6d28d9;
